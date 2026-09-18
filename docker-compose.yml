@@ -27,7 +27,7 @@ services:
       - blog_redis_data:/data
 
   minio:
-    image: minio/minio:latest
+    image: quay.io/minio/minio:latest
     container_name: blog-minio
     command: server /data --console-address ":9001"
     environment:
@@ -41,7 +41,7 @@ services:
 
   # Tạo bucket + public đọc ảnh + CORS cho FE upload (PUT)
   minio-setup:
-    image: minio/mc:latest
+    image: quay.io/minio/mc:latest
     container_name: blog-minio-setup
     depends_on:
       - minio
